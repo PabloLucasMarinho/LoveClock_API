@@ -1,0 +1,77 @@
+@LoveClock.API_HostAddress = https://localhost:7068
+
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9zaWQiOiI2MjQzNzU5MC1mMmRjLTQxZDItOWU4Yy03YmUzZTQyOTdmMzgiLCJuYmYiOjE3NDkzNzYzNTYsImV4cCI6MTc0OTQ2Mjc1NiwiaWF0IjoxNzQ5Mzc2MzU2fQ.-jvTCkYDXD4RtqHZiOAM5rHbasGLC1VOSgSpjurOGUw
+
+POST {{LoveClock.API_HostAddress}}/user
+Content-Type: application/json
+Accept-Language: pt-BR
+
+{
+    "name": "Pablo",
+    "email": "pablo@gmail.com",
+    "password": "123456"
+}
+
+###
+
+POST {{LoveClock.API_HostAddress}}/login
+Content-Type: application/json
+Accept-Language: pt-BR
+
+{
+    "email": "pablo@gmail.com",
+    "password": "123456"
+}
+
+###
+
+GET {{LoveClock.API_HostAddress}}/user
+Authorization: Bearer {{token}}
+
+###
+
+PUT {{LoveClock.API_HostAddress}}/user
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Pablo",
+  "email": "pablo@outlook.com"
+}
+
+###
+
+PUT {{LoveClock.API_HostAddress}}/user/change-password
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "password": "123456",
+  "newPassword": "1234567"
+}
+
+###
+
+DELETE {{LoveClock.API_HostAddress}}/user
+Authorization: Bearer {{token}}
+
+###
+
+GET {{LoveClock.API_HostAddress}}/dedication
+Authorization: Bearer {{token}}
+
+###
+
+DELETE {{LoveClock.API_HostAddress}}/dedication
+Authorization: Bearer {{token}}
+
+###
+
+POST {{LoveClock.API_HostAddress}}/token/refresh-token
+Content-Type: application/json
+
+{
+  "refreshToken": "7U93cJYHsUetU5L7/14Wxg=="
+}
+
+###

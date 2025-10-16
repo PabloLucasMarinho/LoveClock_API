@@ -1,0 +1,47 @@
+﻿using LoveClock.Domain.Entities;
+using LoveClock.Domain.Repositories.User;
+using Microsoft.EntityFrameworkCore;
+
+namespace LoveClock.Infrastructure.DataAccess.Repositories
+{
+    public class UserRepository : IUserWriteOnlyRepository, IUserReadOnlyRepository, IUserUpdateOnlyRepository, IUserDeleteOnlyRepository
+    {
+        private readonly LoveClockDbContext _dbContext;
+
+        public UserRepository(LoveClockDbContext dbContext) => _dbContext = dbContext;
+
+        public async Task Add(User user) => await _dbContext.Users.AddAsync(user);
+
+        public async Task<bool> ExistActiveUserWithEmail(string email) =>
+            await _dbContext.Users.AnyAsync(user => user.Email.Equals(email) && user.Active);
+
+        public async Task<bool> ExistActiveUserWithIdentifier(Guid userIdentifier) =>
+            await _dbContext.Users.AnyAsync(user => user.UserIdentifier.Equals(userIdentifier) && user.Active);
+
+        public async Task<User?> GetByEmail(string email)
+        {
+            return await _dbContext.Users.AsNoTracking().FirstOrDefaultAsync(user =>
+                user.Active && user.Email.Equals(email));
+        }
+
+        public async Task<User> GetById(long id)
+        {
+            return await _dbContext.Users.FirstAsync(User => User.Id == id);
+        }
+
+        public void Update(User user) => _dbContext.Users.Update(user);
+
+        public async Task DeleteAccount(Guid userIdentifier)
+        {
+            var user = await _dbContext.Users.FirstOrDefaultAsync(user => user.UserIdentifier == userIdentifier);
+            if (user is null)
+                return;
+
+            var dedication = _dbContext.Dedication.Where(dedication => dedication.UserId == user.Id);
+
+            _dbContext.Dedication.RemoveRange(dedication);
+
+            _dbContext.Users.Remove(user);
+        }
+    }
+}
